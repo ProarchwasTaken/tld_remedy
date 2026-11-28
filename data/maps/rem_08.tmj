@@ -444,7 +444,7 @@
                          "value":-1
                         }],
                  "rotation":0,
-                 "type":"",
+                 "type":"Servant",
                  "visible":true,
                  "width":0,
                  "x":152,
@@ -472,7 +472,7 @@
                          "value":-1
                         }],
                  "rotation":0,
-                 "type":"",
+                 "type":"Servant",
                  "visible":true,
                  "width":0,
                  "x":152,

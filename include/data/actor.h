@@ -12,7 +12,7 @@ struct ActorData : EntityData {
 };
 
 
-struct EnemyActorData : ActorData {
+struct ServantActorData : ActorData {
   int object_id;
   std::vector<Direction> routine;
   float speed;

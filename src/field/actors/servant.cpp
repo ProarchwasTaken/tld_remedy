@@ -14,15 +14,15 @@
 #include "field/system/field_handler.h"
 #include "field/system/field_map.h"
 #include "field/actors/player.h"
-#include "field/actors/enemy.h"
+#include "field/actors/servant.h"
 #include <plog/Log.h>
 
-SpriteAtlas EnemyActor::atlas("actors", "enemy_actor");
-int EnemyActor::pursuing_enemy = -1;
+SpriteAtlas ServantActor::atlas("actors", "enemy_actor");
+int ServantActor::pursuing_enemy = -1;
 
 
-EnemyActor::EnemyActor(EnemyActorData &data):
-Actor("Enemy", ActorType::ENEMY, data.position, *data.routine.begin())
+ServantActor::ServantActor(ServantActorData &data):
+Actor("Servant", ActorType::SERVANT, data.position, *data.routine.begin())
 {
   object_id = data.object_id;
   troop_id = data.troop_id;
@@ -42,7 +42,7 @@ Actor("Enemy", ActorType::ENEMY, data.position, *data.routine.begin())
   sprite = getIdleSprite();
 }
 
-EnemyActor::~EnemyActor() {
+ServantActor::~ServantActor() {
   if (pursuing_enemy == entity_id) {
     pursuing_enemy = -1;
   }
@@ -51,7 +51,7 @@ EnemyActor::~EnemyActor() {
   atlas.release();
 }
 
-void EnemyActor::correctSightRect() {
+void ServantActor::correctSightRect() {
   float half = sight_range / 2;
   if (direction == LEFT || direction == RIGHT) {
     sight.scale = {sight_range, 8};
@@ -65,7 +65,7 @@ void EnemyActor::correctSightRect() {
   rectExCorrection(sight);
 }
 
-void EnemyActor::update() {
+void ServantActor::update() {
   if (awaiting_deletion) {
     FieldHandler::raise<DeleteEntityEvent>(FieldEVT::DELETE_ENTITY, 
                                            this->entity_id);
@@ -97,7 +97,7 @@ void EnemyActor::update() {
   }
 }
 
-void EnemyActor::normalLogic() {
+void ServantActor::normalLogic() {
   if (routine.size() != 1) {
     directionRoutine();
   }
@@ -118,7 +118,7 @@ void EnemyActor::normalLogic() {
   }
 }
 
-void EnemyActor::directionRoutine() {
+void ServantActor::directionRoutine() {
   routine_clock += Game::deltaTime() / speed;
 
   if (routine_clock < 1.0) {
@@ -136,7 +136,7 @@ void EnemyActor::directionRoutine() {
   routine_clock = 0.0;
 }
 
-Rectangle *EnemyActor::getIdleSprite() {
+Rectangle *ServantActor::getIdleSprite() {
   switch (direction) {
     case DOWN: {
       return &atlas.sprites[0];
@@ -153,7 +153,7 @@ Rectangle *EnemyActor::getIdleSprite() {
   }
 }
 
-bool EnemyActor::sightCheck() {
+bool ServantActor::sightCheck() {
   if (!CheckCollisionPointRec(plr->position, sight.rect)) {
     return false;
   }
@@ -181,7 +181,7 @@ bool EnemyActor::sightCheck() {
   return true;
 }
 
-void EnemyActor::pursue() {
+void ServantActor::pursue() {
   if (emote != NULL) {
     emote = NULL;
   }
@@ -193,7 +193,7 @@ void EnemyActor::pursue() {
   rectExCorrection(collis_box, bounding_box);
 }
 
-void EnemyActor::draw() {
+void ServantActor::draw() {
   assert(sprite != NULL);
 
   Rectangle dest = bounding_box.rect;
@@ -208,7 +208,7 @@ void EnemyActor::draw() {
   }
 }
 
-void EnemyActor::drawDebug() {
+void ServantActor::drawDebug() {
   Actor::drawDebug();
 
   Color color = YELLOW;

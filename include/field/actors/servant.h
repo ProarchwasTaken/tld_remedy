@@ -9,10 +9,10 @@
 #include "system/sprite_atlas.h"
 
 
-class EnemyActor : public Actor {
+class ServantActor : public Actor {
 public:
-  EnemyActor(EnemyActorData &data);
-  ~EnemyActor();
+  ServantActor(ServantActorData &data);
+  ~ServantActor();
   void correctSightRect();
   
   void update() override;

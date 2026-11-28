@@ -39,7 +39,9 @@ public:
                    nlohmann::json &layer_objects);
   void findEnemies(Session *session, std::string &map_name, 
                    nlohmann::json &layer_objects);
-  std::vector<Direction> parseEnemyRoutine(std::string &raw_routine);
+
+  void parseServantProperties(int object_id, nlohmann::json &servant);
+  std::vector<Direction> parseServantRoutine(std::string &raw_routine);
 
   void findSavePoints(nlohmann::json &layer_objects);
 

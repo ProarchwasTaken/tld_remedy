@@ -388,37 +388,16 @@ void FieldMap::findEnemies(Session *session, string &map_name,
       PLOGD << "Enemy Object [ID: " << object_id << "] is marked as " <<
         "dead.";
       continue;
+    } 
+
+    string enemy_class = object["type"];
+    if (enemy_class == "Servant") {
+      parseServantProperties(object_id, object);
     }
-
-    float x = object["x"];
-    float y = object["y"];
-    Vector2 position = {x, y};
-
-    vector<Direction> routine;
-    float speed;
-    TroopID troop;
-
-    for (basic_json property : object["properties"]) {
-      string property_name = property["name"];
-      if (property_name == "routine") {
-        string raw_routine = property["value"];
-        routine = parseEnemyRoutine(raw_routine);
-      }
-      else if (property_name == "speed") {
-        speed = property["value"];
-      }
-      else if (property_name == "troop_id") {
-        int id = property["value"];
-        troop = static_cast<TroopID>(id);
-      }
+    else {
+      PLOGE << "'" << enemy_class << "' is not a valid enemy class!";
+      continue;
     }
-
-    assert(!routine.empty());
-
-    PLOGD << "{X: " << x << ", Y: " << y << "}";
-    EnemyActorData data = {ACTOR, ActorType::ENEMY, position, DOWN, 
-      object_id, routine, speed, troop};
-    entity_queue.push_back(make_unique<EnemyActorData>(data));
 
     if (active == 2) {
       setupCommonData(map_name, object_id, session->enemy, 
@@ -427,7 +406,40 @@ void FieldMap::findEnemies(Session *session, string &map_name,
   }
 }
 
-vector<Direction> FieldMap::parseEnemyRoutine(string &raw_routine) {
+void FieldMap::parseServantProperties(int object_id, json &servant) {
+  float x = servant["x"];
+  float y = servant["y"];
+  Vector2 position = {x, y};
+
+  vector<Direction> routine;
+  float speed;
+  TroopID troop;
+
+  for (basic_json property : servant["properties"]) {
+    string property_name = property["name"];
+    if (property_name == "routine") {
+      string raw_routine = property["value"];
+      routine = parseServantRoutine(raw_routine);
+    }
+    else if (property_name == "speed") {
+      speed = property["value"];
+    }
+    else if (property_name == "troop_id") {
+      int id = property["value"];
+      troop = static_cast<TroopID>(id);
+    }
+  }
+
+  assert(!routine.empty());
+
+  PLOGD << "{X: " << x << ", Y: " << y << "}";
+  ServantActorData data = {ACTOR, ActorType::SERVANT, position, DOWN, 
+    object_id, routine, speed, troop};
+
+  entity_queue.push_back(make_unique<ServantActorData>(data));
+}
+
+vector<Direction> FieldMap::parseServantRoutine(string &raw_routine) {
   PLOGD << "Attempting to parse enemy direction routine: '" << 
   raw_routine << "'";
   vector<Direction> routine;

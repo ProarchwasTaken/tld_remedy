@@ -27,7 +27,7 @@
 #include "field/system/actor_handler.h"
 #include "field/actors/player.h"
 #include "field/actors/companion.h"
-#include "field/actors/enemy.h"
+#include "field/actors/servant.h"
 #include "field/entities/map_trans.h"
 #include "field/entities/pickup.h"
 #include "field/entities/save_point.h"
@@ -109,8 +109,8 @@ FieldScene::~FieldScene() {
   CompanionActor::atlas.release();
   assert(CompanionActor::atlas.users() == 0);
 
-  EnemyActor::atlas.release();
-  assert(EnemyActor::atlas.users() == 0);
+  ServantActor::atlas.release();
+  assert(ServantActor::atlas.users() == 0);
 
   Pickup::atlas.release();
   assert(Pickup::atlas.users() == 0);
@@ -246,7 +246,7 @@ void FieldScene::setup(string starting_map) {
   Actor::emotes.use();
   PlayerActor::atlas.use();
   CompanionActor::atlas.use();
-  EnemyActor::atlas.use();
+  ServantActor::atlas.use();
   Pickup::atlas.use();
   SavePoint::atlas.use();
 
@@ -491,9 +491,9 @@ void FieldScene::setupActor(ActorData *data) {
       companion_actor = static_cast<CompanionActor*>(entity.get());
       break;
     }
-    case ActorType::ENEMY: {
-      EnemyActorData *enemy_data = static_cast<EnemyActorData*>(data);
-      entity = make_unique<EnemyActor>(*enemy_data);
+    case ActorType::SERVANT: {
+      ServantActorData *enemy_data = static_cast<ServantActorData*>(data);
+      entity = make_unique<ServantActor>(*enemy_data);
       break;
     }
   }
@@ -1285,7 +1285,7 @@ void FieldScene::drawSessionInfo() {
   DrawTextEx(*font, text.c_str(), position, text_size, -3, GREEN);
   y += spacing;
 
-  text = TextFormat("Persuing Enemy: %i", EnemyActor::pursuing_enemy);
+  text = TextFormat("Persuing Enemy: %i", ServantActor::pursuing_enemy);
   position = TextUtils::alignRight(text.c_str(), {base_x, y},
                                    *font, -3, 0);
   DrawTextEx(*font, text.c_str(), position, text_size, -3, GREEN);

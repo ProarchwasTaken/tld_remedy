@@ -64,7 +64,7 @@ enum EntityType {
 enum class ActorType {
   PLAYER,
   COMPANION,
-  ENEMY,
+  SERVANT,
 };
 
 enum class SubWeaponID {
