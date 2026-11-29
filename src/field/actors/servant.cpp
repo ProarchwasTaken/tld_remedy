@@ -6,6 +6,7 @@
 #include "enums.h"
 #include "game.h"
 #include "base/actor.h"
+#include "base/enemy_actor.h"
 #include "data/actor.h"
 #include "data/field_event.h"
 #include "data/line.h"
@@ -18,18 +19,17 @@
 #include <plog/Log.h>
 
 SpriteAtlas ServantActor::atlas("actors", "enemy_actor");
-int ServantActor::pursuing_enemy = -1;
 
 
 ServantActor::ServantActor(ServantActorData &data):
-Actor("Servant", ActorType::SERVANT, data.position, *data.routine.begin())
+EnemyActor("Servant", ActorType::SERVANT, data.position, 
+           *data.routine.begin(), data.object_id, data.troop_id)
 {
-  object_id = data.object_id;
-  troop_id = data.troop_id;
-
   this->routine = data.routine;
   this->current_direction = this->routine.begin();
-  this->speed = data.speed;
+
+  movement_speed = 128;
+  this->turn_speed = data.speed;
 
   bounding_box.scale = {32, 38};
   bounding_box.offset = {-16, -34};
@@ -91,7 +91,7 @@ void ServantActor::update() {
   // Oh! It turns out past me had already thought of that.
   if (CheckCollisionRecs(collis_box.rect, plr->collis_box.rect)) {
     PLOGI << "Player has collided with enemy.";
-    FieldHandler::raise<InitCombatEvent>(FieldEVT::INIT_COMBAT, troop_id);
+    FieldHandler::raise<InitCombatEvent>(FieldEVT::INIT_COMBAT, troop);
     direction = static_cast<Direction>(plr->direction * -1);
     awaiting_deletion = true;
   }
@@ -119,7 +119,7 @@ void ServantActor::normalLogic() {
 }
 
 void ServantActor::directionRoutine() {
-  routine_clock += Game::deltaTime() / speed;
+  routine_clock += Game::deltaTime() / turn_speed;
 
   if (routine_clock < 1.0) {
     return;

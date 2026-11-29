@@ -12,6 +12,7 @@
 #include "game.h"
 #include "base/entity.h"
 #include "base/actor.h"
+#include "base/enemy_actor.h"
 #include "data/actor.h"
 #include "data/entity.h"
 #include "data/field_event.h"
@@ -1285,7 +1286,7 @@ void FieldScene::drawSessionInfo() {
   DrawTextEx(*font, text.c_str(), position, text_size, -3, GREEN);
   y += spacing;
 
-  text = TextFormat("Persuing Enemy: %i", ServantActor::pursuing_enemy);
+  text = TextFormat("Persuing Enemy: %i", EnemyActor::pursuing_enemy);
   position = TextUtils::alignRight(text.c_str(), {base_x, y},
                                    *font, -3, 0);
   DrawTextEx(*font, text.c_str(), position, text_size, -3, GREEN);

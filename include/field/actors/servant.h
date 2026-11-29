@@ -2,14 +2,14 @@
 #include <raylib.h>
 #include <vector>
 #include "enums.h"
-#include "base/actor.h"
+#include "base/enemy_actor.h"
 #include "data/actor.h"
 #include "data/rect_ex.h"
 #include "field/actors/player.h"
 #include "system/sprite_atlas.h"
 
 
-class ServantActor : public Actor {
+class ServantActor : public EnemyActor {
 public:
   ServantActor(ServantActorData &data);
   ~ServantActor();
@@ -28,17 +28,12 @@ public:
   void drawDebug() override;
 
   static SpriteAtlas atlas;
-  static int pursuing_enemy;
 private:
-  int object_id;
-  TroopID troop_id;
-
   std::vector<Direction> routine;
   std::vector<Direction>::iterator current_direction;
   float routine_clock = 0.0;
 
-  float speed;
-  float movement_speed = 128;
+  float turn_speed;
 
   RectEx sight;
   float sight_range = 96;
