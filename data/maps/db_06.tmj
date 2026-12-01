@@ -1,13 +1,25 @@
 { "compressionlevel":-1,
- "height":25,
+ "height":38,
  "infinite":false,
  "layers":[
         {
          "id":2,
-         "image":"..\/..\/..\/..\/Documents\/remedy_assets\/maps\/graphics\/maps\/db_06.png",
-         "imageheight":400,
+         "image":"..\/..\/..\/..\/Documents\/remedy_assets\/maps\/graphics\/db_06.png",
+         "imageheight":608,
          "imagewidth":512,
          "name":"Map Image",
+         "opacity":1,
+         "type":"imagelayer",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "id":7,
+         "image":"..\/..\/..\/..\/Documents\/remedy_assets\/maps\/graphics\/db_06o.png",
+         "imageheight":608,
+         "imagewidth":512,
+         "name":"Overlay Image",
          "opacity":1,
          "type":"imagelayer",
          "visible":true,
@@ -103,6 +115,38 @@
                         }, 
                         {
                          "x":448,
+                         "y":0
+                        }, 
+                        {
+                         "x":256,
+                         "y":0
+                        }, 
+                        {
+                         "x":256,
+                         "y":208
+                        }, 
+                        {
+                         "x":240,
+                         "y":208
+                        }, 
+                        {
+                         "x":240,
+                         "y":224
+                        }, 
+                        {
+                         "x":208,
+                         "y":224
+                        }, 
+                        {
+                         "x":208,
+                         "y":208
+                        }, 
+                        {
+                         "x":192,
+                         "y":208
+                        }, 
+                        {
+                         "x":192,
                          "y":0
                         }, 
                         {
@@ -247,6 +291,30 @@
                  "width":0,
                  "x":472,
                  "y":336
+                }, 
+                {
+                 "height":0,
+                 "id":17,
+                 "name":"From db_09",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"actor_type",
+                         "propertytype":"ActorType",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"direction",
+                         "type":"int",
+                         "value":-2
+                        }],
+                 "rotation":0,
+                 "type":"db_06-4",
+                 "visible":true,
+                 "width":0,
+                 "x":256,
+                 "y":568
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -271,9 +339,20 @@
                          "value":-1
                         }, 
                         {
+                         "name":"flag",
+                         "propertytype":"GameFlag",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
                          "name":"map_dest",
                          "type":"string",
                          "value":"db_05"
+                        }, 
+                        {
+                         "name":"require_flag",
+                         "type":"bool",
+                         "value":false
                         }, 
                         {
                          "name":"spawn_dest",
@@ -298,9 +377,20 @@
                          "value":-2
                         }, 
                         {
+                         "name":"flag",
+                         "propertytype":"GameFlag",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
                          "name":"map_dest",
                          "type":"string",
                          "value":"db_07"
+                        }, 
+                        {
+                         "name":"require_flag",
+                         "type":"bool",
+                         "value":false
                         }, 
                         {
                          "name":"spawn_dest",
@@ -325,9 +415,20 @@
                          "value":1
                         }, 
                         {
+                         "name":"flag",
+                         "propertytype":"GameFlag",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
                          "name":"map_dest",
                          "type":"string",
                          "value":"db_08"
+                        }, 
+                        {
+                         "name":"require_flag",
+                         "type":"bool",
+                         "value":false
                         }, 
                         {
                          "name":"spawn_dest",
@@ -340,6 +441,44 @@
                  "width":16,
                  "x":480,
                  "y":320
+                }, 
+                {
+                 "height":16,
+                 "id":19,
+                 "name":"To db_09",
+                 "properties":[
+                        {
+                         "name":"direction",
+                         "type":"int",
+                         "value":2
+                        }, 
+                        {
+                         "name":"flag",
+                         "propertytype":"GameFlag",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"map_dest",
+                         "type":"string",
+                         "value":"db_09"
+                        }, 
+                        {
+                         "name":"require_flag",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"spawn_dest",
+                         "type":"string",
+                         "value":"db_09-1"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":32,
+                 "x":240,
+                 "y":576
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -431,8 +570,8 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":7,
- "nextobjectid":17,
+ "nextlayerid":8,
+ "nextobjectid":20,
  "orientation":"orthogonal",
  "properties":[
         {
