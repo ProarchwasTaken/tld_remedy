@@ -253,7 +253,35 @@
          "draworder":"topdown",
          "id":7,
          "name":"Enemies",
-         "objects":[],
+         "objects":[
+                {
+                 "height":0,
+                 "id":6,
+                 "name":"Enemy",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"interval",
+                         "type":"float",
+                         "value":1
+                        }, 
+                        {
+                         "name":"speed",
+                         "type":"float",
+                         "value":1.5
+                        }, 
+                        {
+                         "name":"troop_id",
+                         "type":"int",
+                         "value":-1
+                        }],
+                 "rotation":0,
+                 "type":"Legislator",
+                 "visible":true,
+                 "width":0,
+                 "x":128,
+                 "y":272
+                }],
          "opacity":1,
          "type":"objectgroup",
          "visible":true,
@@ -273,13 +301,13 @@
          "y":0
         }],
  "nextlayerid":10,
- "nextobjectid":6,
+ "nextobjectid":7,
  "orientation":"orthogonal",
  "properties":[
         {
          "name":"location",
          "type":"string",
-         "value":""
+         "value":"Debug"
         }],
  "renderorder":"right-down",
  "tiledversion":"1.11.2",

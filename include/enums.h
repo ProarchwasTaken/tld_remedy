@@ -65,6 +65,7 @@ enum class ActorType {
   PLAYER,
   COMPANION,
   SERVANT,
+  LEGISLATOR
 };
 
 enum class SubWeaponID {

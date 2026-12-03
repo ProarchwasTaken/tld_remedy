@@ -43,10 +43,6 @@ EnemyActor("Servant", ActorType::SERVANT, data.position,
 }
 
 ServantActor::~ServantActor() {
-  if (pursuing_enemy == entity_id) {
-    pursuing_enemy = -1;
-  }
-
   routine.clear();
   atlas.release();
 }

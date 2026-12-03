@@ -394,6 +394,9 @@ void FieldMap::findEnemies(Session *session, string &map_name,
     if (enemy_class == "Servant") {
       parseServantProperties(object_id, object);
     }
+    else if (enemy_class == "Legislator") {
+      parseLegisProperties(object_id, object);
+    }
     else {
       PLOGE << "'" << enemy_class << "' is not a valid enemy class!";
       continue;
@@ -463,6 +466,36 @@ vector<Direction> FieldMap::parseServantRoutine(string &raw_routine) {
   }
 
   return routine;
+}
+
+void FieldMap::parseLegisProperties(int object_id, json &legislator) {
+  float x = legislator["x"];
+  float y = legislator["y"];
+  Vector2 position = {x, y};
+
+  float interval;
+  float speed;
+  TroopID troop;
+
+  for (basic_json property : legislator["properties"]) {
+    string property_name = property["name"];
+    if (property_name == "interval") {
+      interval = property["value"];
+    }
+    else if (property_name == "speed") {
+      speed = property["value"];
+    }
+    else if (property_name == "troop_id") {
+      int id = property["value"];
+      troop = static_cast<TroopID>(id);
+    }
+  }
+
+  PLOGD << "{X: " << x << ", Y: " << y << "}";
+  LegisActorData data = {ACTOR, ActorType::LEGISLATOR, position, RIGHT,
+    object_id, interval, speed, troop};
+
+  entity_queue.push_back(make_unique<LegisActorData>(data));
 }
 
 void FieldMap::findSavePoints(json &layer_objects) {

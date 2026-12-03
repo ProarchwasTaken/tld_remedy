@@ -29,6 +29,7 @@
 #include "field/actors/player.h"
 #include "field/actors/companion.h"
 #include "field/actors/servant.h"
+#include "field/actors/legislator.h"
 #include "field/entities/map_trans.h"
 #include "field/entities/pickup.h"
 #include "field/entities/save_point.h"
@@ -495,6 +496,11 @@ void FieldScene::setupActor(ActorData *data) {
     case ActorType::SERVANT: {
       ServantActorData *enemy_data = static_cast<ServantActorData*>(data);
       entity = make_unique<ServantActor>(*enemy_data);
+      break;
+    }
+    case ActorType::LEGISLATOR: {
+      LegisActorData *enemy_data = static_cast<LegisActorData*>(data);
+      entity = make_unique<LegislatorActor>(*enemy_data);
       break;
     }
   }

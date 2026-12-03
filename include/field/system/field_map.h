@@ -43,6 +43,8 @@ public:
   void parseServantProperties(int object_id, nlohmann::json &servant);
   std::vector<Direction> parseServantRoutine(std::string &raw_routine);
 
+  void parseLegisProperties(int object_id, nlohmann::json &legislator);
+
   void findSavePoints(nlohmann::json &layer_objects);
 
   /* This function, along with setupCommonData both utilize TERRIFYING

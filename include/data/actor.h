@@ -18,3 +18,10 @@ struct ServantActorData : ActorData {
   float speed;
   TroopID troop_id;
 };
+
+struct LegisActorData : ActorData {
+  int object_id;
+  float interval;
+  float speed;
+  TroopID troop_id;
+};
