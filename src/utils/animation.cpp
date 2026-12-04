@@ -6,7 +6,7 @@
 #include <plog/Log.h>
 
 
-void SpriteAnimation::play(Animation *&anim, Animation *next, bool loop) {
+bool SpriteAnimation::play(Animation *&anim, Animation *next, bool loop) {
   bool new_animation = anim != next && next != NULL;
   if (new_animation) {
     anim = next;
@@ -16,28 +16,33 @@ void SpriteAnimation::play(Animation *&anim, Animation *next, bool loop) {
 
   assert(!anim->frames.empty());
   if (anim->frames.size() == 1) {
-    return;
+    return false;
   }
 
   anim->frame_clock += Game::deltaTime() / anim->frame_duration;
+  bool progressed = false;
 
   if (anim->frame_clock >= 1.0) {
-    progress(anim, loop);
+    progressed = progress(anim, loop);
   } 
+
+  return progressed;
 }
 
-void SpriteAnimation::progress(Animation *&anim, bool loop) {
+bool SpriteAnimation::progress(Animation *&anim, bool loop) {
   anim->frame_clock = 0.0;
   anim->current++;
 
   if (anim->current != anim->frames.end()) {
-    return;
+    return true;
   }
 
   if (loop) {
     anim->current = anim->frames.begin();
+    return true;
   }
   else {
     anim->current--;
+    return false;
   }
 }

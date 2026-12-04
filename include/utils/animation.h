@@ -3,6 +3,6 @@
 
 
 namespace SpriteAnimation {
-void play(Animation *&anim, Animation *next, bool loop);
-void progress(Animation *&anim, bool loop);
+bool play(Animation *&anim, Animation *next, bool loop);
+bool progress(Animation *&anim, bool loop);
 }

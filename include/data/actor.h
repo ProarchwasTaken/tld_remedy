@@ -23,5 +23,6 @@ struct LegisActorData : ActorData {
   int object_id;
   float interval;
   float speed;
+  float range;
   TroopID troop_id;
 };

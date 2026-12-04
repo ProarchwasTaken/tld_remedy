@@ -475,6 +475,7 @@ void FieldMap::parseLegisProperties(int object_id, json &legislator) {
 
   float interval;
   float speed;
+  float range;
   TroopID troop;
 
   for (basic_json property : legislator["properties"]) {
@@ -485,6 +486,9 @@ void FieldMap::parseLegisProperties(int object_id, json &legislator) {
     else if (property_name == "speed") {
       speed = property["value"];
     }
+    else if (property_name == "range") {
+      range = property["value"];
+    }
     else if (property_name == "troop_id") {
       int id = property["value"];
       troop = static_cast<TroopID>(id);
@@ -493,7 +497,7 @@ void FieldMap::parseLegisProperties(int object_id, json &legislator) {
 
   PLOGD << "{X: " << x << ", Y: " << y << "}";
   LegisActorData data = {ACTOR, ActorType::LEGISLATOR, position, RIGHT,
-    object_id, interval, speed, troop};
+    object_id, interval, speed, range, troop};
 
   entity_queue.push_back(make_unique<LegisActorData>(data));
 }
