@@ -17,6 +17,10 @@
       "filename": "field/save_point_interact.mp3"
     },
     {
+      "name": "enemy_scan",
+      "filename": "field/enemy_scan.mp3"
+    },
+    {
       "name": "enemy_alert",
       "filename": "field/enemy_alert.mp3"
     },

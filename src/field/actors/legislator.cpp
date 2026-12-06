@@ -7,6 +7,7 @@
 #include "data/actor.h"
 #include "utils/animation.h"
 #include "system/sprite_atlas.h"
+#include "scenes/field.h"
 #include "field/actors/legislator.h"
 #include <plog/Log.h>
 
@@ -61,6 +62,7 @@ void LegislatorActor::raisingAnimation() {
   if (looped) {
     scanning = true;
     interval_clock = 0.0;
+    FieldScene::sfx.play("enemy_scan");
   }
 }
 
