@@ -8,6 +8,7 @@
 #include "utils/animation.h"
 #include "system/sprite_atlas.h"
 #include "scenes/field.h"
+#include "field/system/camera.h"
 #include "field/actors/legislator.h"
 #include <plog/Log.h>
 
@@ -60,8 +61,16 @@ void LegislatorActor::raisingAnimation() {
   bool looped = progressed && first_frame;
 
   if (looped) {
-    scanning = true;
-    interval_clock = 0.0;
+    startScan();
+  }
+}
+
+void LegislatorActor::startScan() {
+  scanning = true;
+  interval_clock = 0.0;
+
+  Rectangle *area = &FieldCamera::screen_area;
+  if (CheckCollisionRecs(bounding_box.rect, *area)) {
     FieldScene::sfx.play("enemy_scan");
   }
 }
@@ -114,4 +123,12 @@ void LegislatorActor::drawDetectionRing() {
 
     DrawCircleLinesV(position, radius, color);
   }
+}
+
+void LegislatorActor::drawDebug() {
+  if (scanning) {
+    DrawCircleLinesV(position, range, ORANGE);
+  }
+
+  EnemyActor::drawDebug();
 }

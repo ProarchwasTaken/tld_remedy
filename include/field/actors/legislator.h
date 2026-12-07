@@ -12,10 +12,14 @@ public:
 
   void update() override;
   void raisingAnimation();
+  void startScan();
+
   void scanningLogic();
 
   void draw() override;
   void drawDetectionRing();
+
+  void drawDebug() override;
 
   static SpriteAtlas atlas;
 private:

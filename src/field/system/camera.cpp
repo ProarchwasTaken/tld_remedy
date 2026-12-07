@@ -4,12 +4,22 @@
 #include "base/entity.h"
 #include "field/system/camera.h"
 
+Rectangle FieldCamera::screen_area;
+
 
 FieldCamera::FieldCamera() {
   target = {0, 0};
   offset = {Game::CANVAS_RES.x / 2, Game::CANVAS_RES.y / 2};
   zoom = 1.0;
   rotation = 0;
+
+  updateArea();
+}
+
+void FieldCamera::updateArea() {
+  Vector2 position = Vector2Subtract(target, offset);
+  Vector2 scale = Game::CANVAS_RES;
+  screen_area = {position.x, position.y, scale.x, scale.y};
 }
 
 void FieldCamera::follow(Entity *entity) {
@@ -30,5 +40,6 @@ void FieldCamera::follow(Entity *entity) {
 
     Vector2 scale = Vector2Scale(difference, speed * delta / length);
     target = Vector2Add(target, scale);
+    updateArea();
   }
 }

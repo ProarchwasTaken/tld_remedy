@@ -7,5 +7,8 @@ class FieldCamera : public Camera2D {
 public:
   FieldCamera();
 
+  void updateArea();
   void follow(Entity *entity);
+
+  static Rectangle screen_area;
 };
