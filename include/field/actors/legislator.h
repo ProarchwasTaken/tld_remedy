@@ -13,6 +13,8 @@ public:
 
   void update() override;
   void raisingAnimation();
+  void collisionDetection();
+
   void startScan();
 
   void scanningLogic();

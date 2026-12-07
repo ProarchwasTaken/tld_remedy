@@ -61,6 +61,7 @@ void LegislatorActor::update() {
   }
   else {
     raisingAnimation();
+    collisionDetection();
   }
 }
 
@@ -81,6 +82,19 @@ void LegislatorActor::raisingAnimation() {
   }
 }
 
+void LegislatorActor::collisionDetection() {
+  if (plr == NULL) {
+    Actor *ptr = Actor::getActor(ActorType::PLAYER);
+    plr = static_cast<PlayerActor*>(ptr);
+  }
+
+  if (CheckCollisionRecs(collis_box.rect, plr->collis_box.rect)) {
+    PLOGI << "Player has collided with enemy.";
+    FieldHandler::raise<InitCombatEvent>(FieldEVT::INIT_COMBAT, troop);
+    awaiting_deletion = true;
+  }
+}
+
 void LegislatorActor::startScan() {
   scanning = true;
   interval_clock = 0.0;
@@ -98,7 +112,6 @@ void LegislatorActor::scanningLogic() {
   if (plr == NULL) {
     Actor *ptr = Actor::getActor(ActorType::PLAYER);
     plr = static_cast<PlayerActor*>(ptr);
-    return;
   }
 
   float distance = Vector2Distance(position, plr->position);
@@ -127,7 +140,7 @@ void LegislatorActor::detectedPlayer() {
   sprite = &atlas.sprites[*animation->current];
 
   float difference = plr->position.x - position.x;
-  if (direction < 0) {
+  if (difference < 0) {
     direction = LEFT;
   }
   else {
@@ -162,6 +175,7 @@ void LegislatorActor::alertedLogic() {
     position = plr->position;
     position.y -= 10;
     rectExCorrection(collis_box, bounding_box);
+    FieldScene::sfx.play("enemy_alert_fs");
     return;
   }
 
