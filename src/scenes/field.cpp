@@ -422,7 +422,9 @@ void FieldScene::loadWrapup() {
 
   setupEntities();
   updatePartySpeed(session->party_speed);
+
   camera.target = player_actor->position;
+  camera.updateArea();
 
   PLOGI << "Showtime! The map is now loaded, and ready to go!";
   Game::fadein(0.25);
@@ -1170,6 +1172,8 @@ void FieldScene::draw() {
       entity->draw();
     }
 
+    field->drawOverlay();
+
     #ifndef NDEBUG
     if (Game::debugInfo()) {
       for (unique_ptr<Entity> &entity : entities) {
@@ -1177,14 +1181,15 @@ void FieldScene::draw() {
       }
 
       field->drawCollLines();
+      DrawRectangleLinesEx(camera.screen_area, 1, GREEN);
     } 
     #endif // !NDEBUG
-
-    field->drawOverlay();
   }
   EndMode2D();
 
-  DrawTextureV(vignette, {0, 0}, WHITE);
+  if (!Game::debugInfo()) {
+    DrawTextureV(vignette, {0, 0}, WHITE);
+  }
 
   if (panel_mode) {
     panel->draw();

@@ -100,7 +100,7 @@ void ServantActor::normalLogic() {
   sprite = getIdleSprite();
 
   if (pursuing_enemy == -1 && sightCheck()) {
-    PLOGI << "Player has entered the line of sight of EnemyActor [ID: " 
+    PLOGI << "Player has entered the line of sight of ServantActor [ID: " 
     << this->entity_id << "]";
     pursuing = true;
     pursuing_enemy = entity_id;

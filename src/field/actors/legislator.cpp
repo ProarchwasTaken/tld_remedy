@@ -1,14 +1,18 @@
 #include <cassert>
+#include <cstddef>
 #include <raylib.h>
 #include <raymath.h>
 #include "enums.h"
 #include "game.h"
 #include "base/enemy_actor.h"
 #include "data/actor.h"
+#include "data/field_event.h"
 #include "utils/animation.h"
 #include "system/sprite_atlas.h"
 #include "scenes/field.h"
 #include "field/system/camera.h"
+#include "field/system/field_handler.h"
+#include "field/actors/player.h"
 #include "field/actors/legislator.h"
 #include <plog/Log.h>
 
@@ -40,7 +44,19 @@ LegislatorActor::~LegislatorActor() {
 }
 
 void LegislatorActor::update() {
-  if (scanning) {
+  if (awaiting_deletion) {
+    FieldHandler::raise<DeleteEntityEvent>(FieldEVT::DELETE_ENTITY, 
+                                           this->entity_id);
+    FieldHandler::raise<MarkAsDeadEvent>(FieldEVT::MARK_AS_DEAD,
+                                         object_id);
+    plr->setControllable(true);
+    return;
+  }
+
+  if (alerted) {
+    alertedLogic();
+  }
+  else if (scanning) {
     scanningLogic();
   }
   else {
@@ -79,9 +95,79 @@ void LegislatorActor::scanningLogic() {
   scan_clock += Game::deltaTime() / scan_time;
   scan_clock = Clamp(scan_clock, 0.0, 1.0);
 
+  if (plr == NULL) {
+    Actor *ptr = Actor::getActor(ActorType::PLAYER);
+    plr = static_cast<PlayerActor*>(ptr);
+    return;
+  }
+
+  float distance = Vector2Distance(position, plr->position);
+  float threshold = range * scan_clock;
+  if (pursuing_enemy == -1 && plr->has_moved && distance <= threshold) {
+    detectedPlayer();
+  }
+
   if (scan_clock >= 1.0) {
     scanning = false;
     scan_clock = 0.0;
+  }
+}
+
+void LegislatorActor::detectedPlayer() {
+  assert(plr != NULL);
+
+  PLOGI << "Player has been detected by LegislatorActor [ID: " <<
+    this->entity_id << "]";
+  scanning = false;
+  alerted = true;
+  pursuing_enemy = entity_id;
+
+  emote = &emotes.sprites[0];
+  animation = &anim_flashstep;
+  sprite = &atlas.sprites[*animation->current];
+
+  float difference = plr->position.x - position.x;
+  if (direction < 0) {
+    direction = LEFT;
+  }
+  else {
+    direction = RIGHT;
+  }
+
+  plr->setControllable(false);
+
+  FieldScene::sfx.play("enemy_alert");
+  Game::bgm->fade(0.0, 1.0);
+  Game::sleep(1.0);
+}
+
+void LegislatorActor::alertedLogic() {
+  assert(plr != NULL);
+  if (alerted_end) {
+    FieldHandler::raise<InitCombatEvent>(FieldEVT::INIT_COMBAT, troop);
+    plr->direction = UP;
+    awaiting_deletion = true;
+    return;
+  }
+
+  if (emote != NULL) {
+    emote = NULL;
+  }
+
+  bool progressed = SpriteAnimation::play(animation, &anim_flashstep, 
+                                          false);
+  sprite = &atlas.sprites[*animation->current];
+
+  if (progressed && *animation->current == 7) {
+    position = plr->position;
+    position.y -= 10;
+    rectExCorrection(collis_box, bounding_box);
+    return;
+  }
+
+  if (progressed && animation->current + 1 == animation->frames.end()) {
+    PLOGI << "Preparing to initialize combat.";
+    alerted_end = true;
   }
 }
 
@@ -128,6 +214,7 @@ void LegislatorActor::drawDetectionRing() {
 void LegislatorActor::drawDebug() {
   if (scanning) {
     DrawCircleLinesV(position, range, ORANGE);
+    DrawCircleLinesV(position, range * scan_clock, YELLOW);
   }
 
   EnemyActor::drawDebug();
